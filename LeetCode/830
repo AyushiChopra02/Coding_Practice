@@ -1,0 +1,28 @@
+import java.util.*;
+
+class ProductOfNumbers {
+    private List<Integer> prefixProduct;
+    private int lastZeroIndex;
+
+    public AProductOfNumbers() {
+        prefixProduct = new ArrayList<>();
+        prefixProduct.add(1); 
+        lastZeroIndex = -1; 
+    }
+
+    public void add(int num) {
+        if (num == 0) {
+            prefixProduct.clear();
+            prefixProduct.add(1); 
+            lastZeroIndex = prefixProduct.size() - 1;
+        } else {
+            prefixProduct.add(prefixProduct.get(prefixProduct.size() - 1) * num);
+        }
+    }
+
+    public int getProduct(int k) {
+        int size = prefixProduct.size();
+        if (k >= size) return 0; 
+        return prefixProduct.get(size - 1) / prefixProduct.get(size - 1 - k);
+    }
+}
